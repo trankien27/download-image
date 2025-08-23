@@ -21,6 +21,7 @@ namespace Download_Image_Event
         public Form1()
         {
             InitializeComponent();
+            ApplySoftTheme();
             SetupDataGridView();
 
         }
@@ -127,7 +128,7 @@ namespace Download_Image_Event
                 ReadOnly = true,
                 Width = 120
             });
-       
+
         }
         private void LoadTransactions(List<Transaction> items)
         {
@@ -367,6 +368,11 @@ namespace Download_Image_Event
                     e.FormattingApplied = true;
                 }
             }
+        }
+
+        private void aloneComboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

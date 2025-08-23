@@ -5,3 +5,8 @@
 /.vs
 /Download Image Event/bin/Debug/net8.0-windows
 /Download Image Event/obj
+/Download Image/Debug
+/Download Image
+/Download Image Event/bin/Release/net8.0-windows
+/Download Image Event/Properties/PublishProfiles
+/Download Image Event/App.config

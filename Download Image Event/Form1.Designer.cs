@@ -1,4 +1,7 @@
-﻿namespace Download_Image_Event
+﻿using System.Drawing.Drawing2D;
+using System.Reflection;
+
+namespace Download_Image_Event
 {
     partial class Form1
     {
@@ -55,13 +58,13 @@
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             searchButton = new Guna.UI2.WinForms.Guna2GradientButton();
-            boothComboBox = new ComboBox();
             guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             downloadButton = new Guna.UI2.WinForms.Guna2Button();
             saveFileDialog1 = new SaveFileDialog();
             guna2TextBox1 = new Guna.UI2.WinForms.Guna2TextBox();
             guna2Button2 = new Guna.UI2.WinForms.Guna2Button();
             ProgressBarDownload = new Guna.UI2.WinForms.Guna2ProgressBar();
+            boothComboBox = new ReaLTaiizor.Controls.AloneComboBox();
             ((System.ComponentModel.ISupportInitialize)TransactionGridView).BeginInit();
             SuspendLayout();
             // 
@@ -158,7 +161,7 @@
             // 
             guna2HtmlLabel1.BackColor = Color.Transparent;
             guna2HtmlLabel1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2HtmlLabel1.Location = new Point(12, 140);
+            guna2HtmlLabel1.Location = new Point(12, 130);
             guna2HtmlLabel1.Name = "guna2HtmlLabel1";
             guna2HtmlLabel1.Size = new Size(58, 23);
             guna2HtmlLabel1.TabIndex = 4;
@@ -169,7 +172,7 @@
             // 
             guna2HtmlLabel2.BackColor = Color.Transparent;
             guna2HtmlLabel2.Font = new Font("Segoe UI", 12F);
-            guna2HtmlLabel2.Location = new Point(522, 140);
+            guna2HtmlLabel2.Location = new Point(527, 127);
             guna2HtmlLabel2.Name = "guna2HtmlLabel2";
             guna2HtmlLabel2.Size = new Size(44, 23);
             guna2HtmlLabel2.TabIndex = 5;
@@ -179,7 +182,7 @@
             // 
             guna2HtmlLabel3.BackColor = Color.Transparent;
             guna2HtmlLabel3.Font = new Font("Segoe UI", 12F);
-            guna2HtmlLabel3.Location = new Point(254, 140);
+            guna2HtmlLabel3.Location = new Point(254, 130);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
             guna2HtmlLabel3.Size = new Size(69, 23);
             guna2HtmlLabel3.TabIndex = 6;
@@ -202,15 +205,6 @@
             searchButton.TabIndex = 8;
             searchButton.Text = "Tìm kiếm";
             searchButton.Click += searchButton_Click;
-            // 
-            // boothComboBox
-            // 
-            boothComboBox.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            boothComboBox.FormattingEnabled = true;
-            boothComboBox.Location = new Point(572, 125);
-            boothComboBox.Name = "boothComboBox";
-            boothComboBox.Size = new Size(211, 38);
-            boothComboBox.TabIndex = 9;
             // 
             // guna2Button1
             // 
@@ -293,17 +287,32 @@
             ProgressBarDownload.Text = "guna2ProgressBar1";
             ProgressBarDownload.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
             // 
+            // boothComboBox
+            // 
+            boothComboBox.DrawMode = DrawMode.OwnerDrawFixed;
+            boothComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            boothComboBox.EnabledCalc = true;
+            boothComboBox.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            boothComboBox.ForeColor = SystemColors.Control;
+            boothComboBox.FormattingEnabled = true;
+            boothComboBox.ItemHeight = 20;
+            boothComboBox.Location = new Point(577, 127);
+            boothComboBox.Name = "boothComboBox";
+            boothComboBox.Size = new Size(211, 26);
+            boothComboBox.TabIndex = 15;
+            boothComboBox.SelectedIndexChanged += aloneComboBox1_SelectedIndexChanged;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(964, 562);
+            Controls.Add(boothComboBox);
             Controls.Add(ProgressBarDownload);
             Controls.Add(guna2Button2);
             Controls.Add(guna2TextBox1);
             Controls.Add(downloadButton);
             Controls.Add(guna2Button1);
-            Controls.Add(boothComboBox);
             Controls.Add(searchButton);
             Controls.Add(guna2HtmlLabel3);
             Controls.Add(guna2HtmlLabel2);
@@ -328,7 +337,6 @@
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel3;
         private Guna.UI2.WinForms.Guna2GradientButton searchButton;
-        private ComboBox boothComboBox;
         private DataGridViewTextBoxColumn Id;
         private Guna.UI2.WinForms.Guna2Button guna2Button1;
         private Guna.UI2.WinForms.Guna2Button downloadButton;
@@ -336,5 +344,168 @@
         private Guna.UI2.WinForms.Guna2TextBox guna2TextBox1;
         private Guna.UI2.WinForms.Guna2Button guna2Button2;
         private Guna.UI2.WinForms.Guna2ProgressBar ProgressBarDownload;
+
+        private void ApplySoftTheme()
+        {
+            // ===== Palette dịu mắt (giữ nguyên control types) =====
+            Color primary = Color.FromArgb(88, 101, 242);     // xanh tím dịu
+            Color primary2 = Color.FromArgb(98, 114, 254);    // gradient end
+            Color accent = Color.FromArgb(56, 189, 248);      // xanh nhẹ cho hover
+            Color danger = Color.FromArgb(244, 63, 94);       // đỏ hồng nhạt (nếu cần)
+            Color bg = Color.White;
+            Color text = Color.FromArgb(30, 41, 59);          // slate-800
+            Color subText = Color.FromArgb(71, 85, 105);      // slate-600
+            Color gridLine = Color.FromArgb(231, 229, 255);   // tím rất nhạt
+
+            this.BackColor = Color.White;
+            this.Font = new Font("Segoe UI", 10f, FontStyle.Regular);
+
+            // ===== DatePickers =====
+            fromDatePicker.BorderRadius = 10;
+            fromDatePicker.FillColor = Color.White;
+            fromDatePicker.ForeColor = text;
+            fromDatePicker.Format = DateTimePickerFormat.Custom;
+            fromDatePicker.CustomFormat = "dd/MM/yyyy";
+            fromDatePicker.HoverState.FillColor = Color.FromArgb(248, 250, 252);
+
+            toDatePicker.BorderRadius = 10;
+            toDatePicker.FillColor = Color.White;
+            toDatePicker.ForeColor = text;
+            toDatePicker.Format = DateTimePickerFormat.Custom;
+            toDatePicker.CustomFormat = "dd/MM/yyyy";
+            toDatePicker.HoverState.FillColor = Color.FromArgb(248, 250, 252);
+
+            // ===== Labels =====
+            guna2HtmlLabel1.ForeColor = subText;
+            guna2HtmlLabel2.ForeColor = subText;
+            guna2HtmlLabel3.ForeColor = subText;
+            guna2HtmlLabel1.BackColor = Color.Transparent;
+            guna2HtmlLabel2.BackColor = Color.Transparent;
+            guna2HtmlLabel3.BackColor = Color.Transparent;
+
+            // ===== ComboBox (giữ System.Windows.Forms.ComboBox) =====
+            boothComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            boothComboBox.FlatStyle = FlatStyle.Standard;
+            boothComboBox.BackColor = Color.White;
+            boothComboBox.ForeColor = text;
+
+            // ===== Buttons =====
+            // Search (Gradient)
+            searchButton.BorderRadius = 12;
+            searchButton.FillColor = primary;
+            searchButton.FillColor2 = primary2;
+            searchButton.GradientMode = LinearGradientMode.ForwardDiagonal;
+            searchButton.HoverState.FillColor = Color.FromArgb(79, 93, 230);
+            searchButton.HoverState.FillColor2 = Color.FromArgb(109, 125, 255);
+            searchButton.ShadowDecoration.Enabled = true;
+            searchButton.ShadowDecoration.Depth = 4;
+
+            // Chọn tất cả
+            guna2Button1.BorderRadius = 10;
+            guna2Button1.FillColor = Color.FromArgb(241, 245, 249);
+            guna2Button1.ForeColor = text;
+            guna2Button1.HoverState.FillColor = Color.FromArgb(226, 232, 240);
+
+            // Download
+            downloadButton.BorderRadius = 10;
+            downloadButton.FillColor = primary;
+            downloadButton.HoverState.FillColor = Color.FromArgb(79, 93, 230);
+
+            // Browse path
+            guna2Button2.BorderRadius = 10;
+            guna2Button2.FillColor = Color.FromArgb(241, 245, 249);
+            guna2Button2.ForeColor = text;
+            guna2Button2.HoverState.FillColor = Color.FromArgb(226, 232, 240);
+
+            // ===== TextBox path =====
+            guna2TextBox1.BorderRadius = 10;
+            guna2TextBox1.PlaceholderText = "Chọn thư mục tải xuống…";
+            guna2TextBox1.PlaceholderForeColor = Color.FromArgb(148, 163, 184);
+            guna2TextBox1.FillColor = Color.White;
+
+            // ===== ProgressBar =====
+            ProgressBarDownload.BorderRadius = 10;
+            ProgressBarDownload.FillColor = Color.FromArgb(241, 245, 249);
+            ProgressBarDownload.ProgressColor = primary;
+            ProgressBarDownload.ProgressColor2 = primary2;
+            ProgressBarDownload.Visible = false; // chỉ hiện khi tải
+
+            // ===== DataGridView mềm + mượt =====
+            // Double-buffer để kéo/scroll mượt
+            EnableDoubleBuffer(TransactionGridView);
+
+            TransactionGridView.EnableHeadersVisualStyles = false;
+            TransactionGridView.BackgroundColor = Color.White;
+            TransactionGridView.GridColor = gridLine;
+
+            TransactionGridView.ColumnHeadersDefaultCellStyle.BackColor = primary;
+            TransactionGridView.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            TransactionGridView.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold);
+            TransactionGridView.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            TransactionGridView.ColumnHeadersHeight = 40; // từ 4 -> 40 (đọc dễ)
+            TransactionGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+
+            TransactionGridView.DefaultCellStyle.BackColor = Color.White;
+            TransactionGridView.DefaultCellStyle.ForeColor = text;
+            TransactionGridView.DefaultCellStyle.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            TransactionGridView.DefaultCellStyle.SelectionForeColor = text;
+            TransactionGridView.DefaultCellStyle.Font = new Font("Segoe UI", 10f);
+
+            TransactionGridView.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 250, 252);
+
+            TransactionGridView.RowTemplate.Height = 36;
+            TransactionGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            TransactionGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            TransactionGridView.MultiSelect = true;
+
+            // Ẩn cột Id (đã có), đảm bảo header hiển thị đẹp
+            Id.HeaderText = "Id";
+            Id.Visible = false;
+
+            // ===== Anchor để co giãn hợp lý =====
+            TransactionGridView.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            fromDatePicker.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            toDatePicker.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            boothComboBox.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            searchButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            guna2Button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            guna2TextBox1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            guna2Button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            downloadButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            ProgressBarDownload.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            // ===== Khoảng cách nhỏ để nhìn thoáng =====
+            // (Giữ layout gốc của bạn, chỉ tinh chỉnh nhẹ)
+            TransactionGridView.Location = new Point(12, 185);
+            TransactionGridView.Size = new Size(this.ClientSize.Width - 51, this.ClientSize.Height - 260);
+        }
+
+        private static void EnableDoubleBuffer(DataGridView dgv)
+        {
+            typeof(DataGridView).InvokeMember(
+                "DoubleBuffered",
+                BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty,
+                null, dgv, new object[] { true }
+            );
+            dgv.GetType().GetProperty("DoubleBuffered", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.SetValue(dgv, true, null);
+        }
+
+        // Gợi ý: khi bắt đầu tải, bật progress và đổi con trỏ:
+        private void StartProgress()
+        {
+            ProgressBarDownload.Value = 0;
+            ProgressBarDownload.Visible = true;
+            this.UseWaitCursor = true;
+            this.Cursor = Cursors.WaitCursor;
+        }
+
+        private void StopProgress()
+        {
+            ProgressBarDownload.Visible = false;
+            this.UseWaitCursor = false;
+            this.Cursor = Cursors.Default;
+        }
+        private ReaLTaiizor.Controls.AloneComboBox boothComboBox;
     }
 }
